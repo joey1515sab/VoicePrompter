@@ -40,7 +40,7 @@ export async function enterVideoMode(): Promise<void> {
         const stream = await navigator.mediaDevices.getUserMedia(getMediaConstraints());
         state.mediaStream = stream;
         state.isVideoMode = true;
-        state.videoLayoutMode = 'split';
+        state.videoLayoutMode = 'lens';
 
         // Attach stream to video preview
         els.videoPreview.srcObject = stream;
@@ -52,7 +52,6 @@ export async function enterVideoMode(): Promise<void> {
         els.videoContainer.classList.remove('hidden');
         els.videoControls.classList.remove('hidden');
 
-        // Apply split layout by default
         applyVideoLayout();
 
         setTimeout(() => {
@@ -124,7 +123,7 @@ export function exitVideoMode(): void {
     els.videoControls.classList.add('hidden');
 
     // Remove layout classes
-    els.prompterContainer.classList.remove('video-mode-split', 'video-mode-overlay');
+    els.prompterContainer.classList.remove('video-mode-split', 'video-mode-overlay', 'video-mode-lens');
 
     setTimeout(() => {
         scrollToCurrent();
@@ -146,7 +145,7 @@ export function exitVideoMode(): void {
 }
 
 export function toggleVideoLayout(): void {
-    state.videoLayoutMode = state.videoLayoutMode === 'split' ? 'overlay' : 'split';
+    state.videoLayoutMode = nextVideoLayout[state.videoLayoutMode];
     applyVideoLayout();
     
     setTimeout(() => {
@@ -156,20 +155,24 @@ export function toggleVideoLayout(): void {
     (window as any).umami?.track('video-layout-toggle', { layout: state.videoLayoutMode });
 }
 
-function applyVideoLayout(): void {
-    els.prompterContainer.classList.remove('video-mode-split', 'video-mode-overlay');
+const nextVideoLayout = {
+    lens: 'split',
+    split: 'overlay',
+    overlay: 'lens',
+} as const;
 
-    if (state.videoLayoutMode === 'split') {
-        els.prompterContainer.classList.add('video-mode-split');
-        els.videoLayoutToggleBtn.textContent = '⬜ Overlay';
-        els.videoLayoutToggleBtn.title = 'Switch to overlay mode';
-        els.scrollContainer.style.backgroundColor = state.config.bgColor;
-    } else {
-        els.prompterContainer.classList.add('video-mode-overlay');
-        els.videoLayoutToggleBtn.textContent = '⬜ Split';
-        els.videoLayoutToggleBtn.title = 'Switch to split mode';
-        els.scrollContainer.style.backgroundColor = '';
-    }
+function applyVideoLayout(): void {
+    els.prompterContainer.classList.remove('video-mode-split', 'video-mode-overlay', 'video-mode-lens');
+
+    const layout = state.videoLayoutMode;
+    const nextLayout = nextVideoLayout[layout];
+    const lensLabel = navigator.language.toLowerCase().startsWith('pt') ? 'Perto da lente' : 'Near lens';
+    const labels = { lens: lensLabel, split: 'Split', overlay: 'Overlay' };
+
+    els.prompterContainer.classList.add(`video-mode-${layout}`);
+    els.videoLayoutToggleBtn.textContent = labels[nextLayout];
+    els.videoLayoutToggleBtn.title = labels[nextLayout];
+    els.scrollContainer.style.backgroundColor = layout === 'split' ? state.config.bgColor : '';
 }
 
 export function startRecording(): void {

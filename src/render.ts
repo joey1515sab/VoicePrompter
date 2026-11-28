@@ -96,7 +96,8 @@ export function scrollToCurrent(): void {
         if (currentWordObj && currentWordObj.element) {
             const containerHeight = els.scrollContainer.clientHeight;
             // Position based on user setting (percentage from top)
-            const positionRatio = state.config.activeLinePosition / 100;
+            const nearLens = state.isVideoMode && state.videoLayoutMode === 'lens';
+            const positionRatio = nearLens ? 0.1 : state.config.activeLinePosition / 100;
             const targetPosition = currentWordObj.element.offsetTop - (containerHeight * positionRatio);
 
             if (state.config.smoothAnimations) {
@@ -224,7 +225,7 @@ export function applySettings(): void {
 
     // Apply background to prompter container for theme support
     els.prompterContainer.style.backgroundColor = state.config.bgColor;
-    if (!(state.isVideoMode && state.videoLayoutMode === 'overlay')) {
+    if (!state.isVideoMode || state.videoLayoutMode === 'split') {
         els.scrollContainer.style.backgroundColor = state.config.bgColor;
     }
 

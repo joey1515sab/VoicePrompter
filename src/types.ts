@@ -1,4 +1,4 @@
-export type VideoLayoutMode = 'split' | 'overlay';
+export type VideoLayoutMode = 'split' | 'overlay' | 'lens';
 export type ScrollingMode = 'voice' | 'sound' | 'constant';
 
 export interface ScriptWord {
