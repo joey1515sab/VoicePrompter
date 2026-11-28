@@ -18,48 +18,49 @@ const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platfor
 interface LangItem { id: string; name: string }
 
 const AUTO_LANGS: LangItem[] = [
-    { id: 'en-US', name: 'English' },
-    { id: 'es-ES', name: 'Spanish' },
-    { id: 'fr-FR', name: 'French' },
-    { id: 'de-DE', name: 'German' },
-    { id: 'it-IT', name: 'Italian' },
-    { id: 'pt-PT', name: 'Portuguese' },
-    { id: 'ru-RU', name: 'Russian' },
-    { id: 'ja-JP', name: 'Japanese' },
-    { id: 'zh-CN', name: 'Chinese' },
-    { id: 'ko-KR', name: 'Korean' },
-    { id: 'ar-SA', name: 'Arabic' },
-    { id: 'nl-NL', name: 'Dutch' },
-    { id: 'pl-PL', name: 'Polish' },
-    { id: 'uk-UA', name: 'Ukrainian' },
+    { id: 'en-US', name: 'Inglês' },
+    { id: 'es-ES', name: 'Espanhol' },
+    { id: 'fr-FR', name: 'Francês' },
+    { id: 'de-DE', name: 'Alemão' },
+    { id: 'it-IT', name: 'Italiano' },
+    { id: 'pt-BR', name: 'Português (Brasil)' },
+    { id: 'pt-PT', name: 'Português (Portugal)' },
+    { id: 'ru-RU', name: 'Russo' },
+    { id: 'ja-JP', name: 'Japonês' },
+    { id: 'zh-CN', name: 'Chinês' },
+    { id: 'ko-KR', name: 'Coreano' },
+    { id: 'ar-SA', name: 'Árabe' },
+    { id: 'nl-NL', name: 'Holandês' },
+    { id: 'pl-PL', name: 'Polonês' },
+    { id: 'uk-UA', name: 'Ucraniano' },
     { id: 'hi-IN', name: 'Hindi' },
-    { id: 'tr-TR', name: 'Turkish' },
-    { id: 'sv-SE', name: 'Swedish' },
-    { id: 'da-DK', name: 'Danish' },
-    { id: 'fi-FI', name: 'Finnish' },
-    { id: 'no-NO', name: 'Norwegian' }
-].sort((a, b) => a.name.localeCompare(b.name));
+    { id: 'tr-TR', name: 'Turco' },
+    { id: 'sv-SE', name: 'Sueco' },
+    { id: 'da-DK', name: 'Dinamarquês' },
+    { id: 'fi-FI', name: 'Finlandês' },
+    { id: 'no-NO', name: 'Norueguês' }
+].sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
 
 const MANUAL_LANGS: LangItem[] = [
-    { id: 'id-ID', name: 'Indonesian' },
-    { id: 'ms-MY', name: 'Malay' },
-    { id: 'ca-ES', name: 'Catalan' },
-    { id: 'cs-CZ', name: 'Czech' },
-    { id: 'el-GR', name: 'Greek' },
-    { id: 'he-IL', name: 'Hebrew' },
-    { id: 'hu-HU', name: 'Hungarian' },
-    { id: 'ro-RO', name: 'Romanian' },
-    { id: 'sk-SK', name: 'Slovak' },
-    { id: 'th-TH', name: 'Thai' },
-    { id: 'vi-VN', name: 'Vietnamese' },
-    { id: 'bg-BG', name: 'Bulgarian' },
-    { id: 'hr-HR', name: 'Croatian' },
-    { id: 'sr-RS', name: 'Serbian' },
-].sort((a, b) => a.name.localeCompare(b.name));
+    { id: 'id-ID', name: 'Indonésio' },
+    { id: 'ms-MY', name: 'Malaio' },
+    { id: 'ca-ES', name: 'Catalão' },
+    { id: 'cs-CZ', name: 'Tcheco' },
+    { id: 'el-GR', name: 'Grego' },
+    { id: 'he-IL', name: 'Hebraico' },
+    { id: 'hu-HU', name: 'Húngaro' },
+    { id: 'ro-RO', name: 'Romeno' },
+    { id: 'sk-SK', name: 'Eslovaco' },
+    { id: 'th-TH', name: 'Tailandês' },
+    { id: 'vi-VN', name: 'Vietnamita' },
+    { id: 'bg-BG', name: 'Búlgaro' },
+    { id: 'hr-HR', name: 'Croata' },
+    { id: 'sr-RS', name: 'Sérvio' },
+].sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
 
 const LANG_MAP: Record<string, string> = {
     'en': 'en-US', 'es': 'es-ES', 'fr': 'fr-FR', 'de': 'de-DE',
-    'it': 'it-IT', 'pt': 'pt-PT', 'ru': 'ru-RU', 'ja': 'ja-JP',
+    'it': 'it-IT', 'pt': 'pt-BR', 'ru': 'ru-RU', 'ja': 'ja-JP',
     'zh': 'zh-CN', 'ko': 'ko-KR', 'ar': 'ar-SA', 'nl': 'nl-NL',
     'pl': 'pl-PL', 'uk': 'uk-UA', 'hi': 'hi-IN', 'tr': 'tr-TR',
     'sv': 'sv-SE', 'da': 'da-DK', 'fi': 'fi-FI', 'no': 'no-NO'
@@ -70,7 +71,7 @@ function renderLanguageDropdowns() {
         container.innerHTML = `
             <button class="w-full flex items-center justify-between text-left bg-neutral-800 border border-neutral-700 rounded px-3 h-[38px] text-sm text-neutral-300 focus:ring-2 focus:ring-[#FFBB00] focus:border-transparent outline-none transition-colors hover:bg-neutral-700 min-w-[200px]" data-dropdown-toggle>
                 <div class="flex flex-col flex-1 truncate">
-                    <span class="font-medium dropdown-title">Auto-detect</span>
+                    <span class="font-medium dropdown-title">Detectar idioma</span>
                     <span class="text-[10px] text-neutral-400 dropdown-subtitle truncate h-3 mt-0.5" style="display: none;"></span>
                 </div>
                 <svg class="w-4 h-4 ml-2 flex-shrink-0 text-neutral-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -81,13 +82,13 @@ function renderLanguageDropdowns() {
                 <div class="overflow-y-auto no-scrollbar py-2">
                     <button class="w-full text-left px-3 py-2 hover:bg-neutral-800 transition-colors flex flex-col lang-option" data-value="auto">
                         <div class="flex items-center justify-between w-full">
-                            <span class="font-medium text-white">Automatic</span>
+                            <span class="font-medium text-white">Automático</span>
                             <span class="text-[10px] text-neutral-500 auto-detected-label ml-2 truncate"></span>
                         </div>
                     </button>
                     
                     <div class="px-3 py-1 mt-1 flex items-center justify-between">
-                        <span class="text-[10px] uppercase font-bold text-neutral-500 tracking-wider">With Auto-Detection</span>
+                        <span class="text-[10px] uppercase font-bold text-neutral-500 tracking-wider">Com detecção automática</span>
                     </div>
                     
                     ${AUTO_LANGS.map(lang => `
@@ -98,7 +99,7 @@ function renderLanguageDropdowns() {
                     `).join('')}
 
                     <div class="px-3 py-1 mt-2 flex items-center justify-between border-t border-neutral-800 pt-2">
-                        <span class="text-[10px] uppercase font-bold text-neutral-500 tracking-wider">Manual Selection</span>
+                        <span class="text-[10px] uppercase font-bold text-neutral-500 tracking-wider">Seleção manual</span>
                     </div>
 
                     ${MANUAL_LANGS.map(lang => `
@@ -187,10 +188,10 @@ function updateAutoDetectText(detectedVal: string | null) {
 
         if (state.languageSetting === 'auto') {
             if (detectedName) {
-                toggleTitle.textContent = `Automatic (${detectedName})`;
-                if (autoOptLabel) autoOptLabel.textContent = `${detectedName} detected`;
+                toggleTitle.textContent = `Automático (${detectedName})`;
+                if (autoOptLabel) autoOptLabel.textContent = `${detectedName} detectado`;
             } else {
-                toggleTitle.textContent = 'Auto-detect';
+                toggleTitle.textContent = 'Detectar idioma';
                 if (autoOptLabel) autoOptLabel.textContent = '';
             }
             toggleTitle.classList.add('text-white');
@@ -201,7 +202,7 @@ function updateAutoDetectText(detectedVal: string | null) {
             toggleTitle.classList.remove('text-white');
             toggleTitle.classList.add('text-neutral-300');
 
-            if (autoOptLabel) autoOptLabel.textContent = detectedName ? `${detectedName} detected` : '';
+            if (autoOptLabel) autoOptLabel.textContent = detectedName ? `${detectedName} detectado` : '';
         }
     });
 }
@@ -243,7 +244,7 @@ function loadScript(text: string, googleDocUrl: string | null = null): void {
         const top = results[0];
         const confidence = top?.accuracy ?? 0;
         const detection = top?.lang ?? '';
-        let mappedLang = LANG_MAP[detection] || 'en-US';
+        let mappedLang = LANG_MAP[detection] || 'pt-BR';
         state.detectedLanguage = mappedLang;
         targetLang = mappedLang;
         updateAutoDetectText(mappedLang);
@@ -318,12 +319,15 @@ function loadScript(text: string, googleDocUrl: string | null = null): void {
     renderScript();
     applySettings(); // Ensure settings are applied after render
     lockBodyScroll(); // Keep tap targets aligned in the full-screen prompter (see below)
+    void openDefaultCamera();
 }
 
 function resetApp(): void {
+    if (state.isVideoMode) exitVideoMode();
     stopListening();
     autoScrollManager.stop();
     isAutoScrollStarting = false;
+    document.getElementById('cameraStartPanel')!.classList.add('hidden');
     unlockBodyScroll();
     els.prompterContainer.classList.add('hidden');
     els.setupScreen.classList.remove('hidden');
@@ -386,7 +390,7 @@ if (window.visualViewport) {
 window.addEventListener('orientationchange', () => setTimeout(keepScrollZeroWhileLocked, 60));
 
 function clearHistory(): void {
-    if (confirm('Clear all recent scripts?')) {
+    if (confirm('Apagar todos os roteiros recentes?')) {
         clearAllHistory();
         renderHistoryList(getHistory(), loadScript);
     }
@@ -415,7 +419,7 @@ els.copyScriptBtn.addEventListener('click', async () => {
     try {
         await navigator.clipboard.writeText(text);
         const originalText = els.copyScriptBtn.textContent;
-        els.copyScriptBtn.textContent = 'Copied!';
+        els.copyScriptBtn.textContent = 'Copiado!';
         setTimeout(() => els.copyScriptBtn.textContent = originalText, 1500);
     } catch (err) {
     }
@@ -464,14 +468,14 @@ els.pasteGoogleDocUrlBtn.addEventListener('click', async () => {
 els.confirmGoogleDocImportBtn.addEventListener('click', async () => {
     const url = els.googleDocUrlInput.value.trim();
     if (!url) {
-        alert('Please enter a Google Doc URL.');
+        alert('Cole o link de um documento do Google Docs.');
         return;
     }
 
     const btn = els.confirmGoogleDocImportBtn as HTMLButtonElement;
     const originalText = btn.textContent;
     btn.disabled = true;
-    btn.textContent = 'Importing...';
+    btn.textContent = 'Importando…';
 
     try {
         const text = await fetchGoogleDocText(url);
@@ -484,7 +488,7 @@ els.confirmGoogleDocImportBtn.addEventListener('click', async () => {
         loadScript(text, url);
     } catch (err: any) {
         (window as any).umami?.track('import-google-doc-error', { error: err.message });
-        alert(err.message || 'Failed to import document.');
+        alert(err.message || 'Não foi possível importar o documento.');
     } finally {
         btn.disabled = false;
         btn.textContent = originalText;
@@ -500,7 +504,7 @@ els.refreshGoogleDocBtn.addEventListener('click', async () => {
     const btn = els.refreshGoogleDocBtn as HTMLButtonElement;
     const originalText = btn.innerHTML;
     btn.disabled = true;
-    btn.textContent = 'Syncing...';
+    btn.textContent = 'Sincronizando…';
 
     try {
         const text = await fetchGoogleDocText(url);
@@ -520,14 +524,14 @@ els.refreshGoogleDocBtn.addEventListener('click', async () => {
             scrollToCurrent();
         }
 
-        btn.textContent = 'Synced!';
+        btn.textContent = 'Atualizado!';
         setTimeout(() => {
             btn.disabled = false;
             btn.innerHTML = originalText;
         }, 1500);
     } catch (err: any) {
         (window as any).umami?.track('refresh-google-doc-error', { error: err.message });
-        alert(err.message || 'Failed to refresh document.');
+        alert(err.message || 'Não foi possível atualizar o documento.');
         btn.disabled = false;
         btn.innerHTML = originalText;
     }
@@ -546,12 +550,12 @@ els.copyGoogleDocUrlBtn.addEventListener('click', async () => {
         const originalHTML = els.copyGoogleDocUrlBtn.innerHTML;
         els.copyGoogleDocUrlBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>`;
         
-        alert('Google Doc link copied to clipboard!');
+        alert('Link copiado.');
         
         els.copyGoogleDocUrlBtn.innerHTML = originalHTML;
     } catch (err) {
         console.error('Failed to copy Google Doc link:', err);
-        alert('Failed to copy link. Please manually copy it from the browser address bar.');
+        alert('Não foi possível copiar o link. Copie pela barra de endereço do navegador.');
     }
 });
 
@@ -587,7 +591,7 @@ els.micButton.addEventListener('click', async () => {
             isAutoScrollStarting = false;
             if (!started) {
                 if (state.config.scrollingMode === 'sound') {
-                    alert('Sound Scrolling needs microphone access. Please allow microphone permission and try again.');
+                    alert('Permita o acesso ao microfone para usar a rolagem por som.');
                 }
                 return;
             }
@@ -707,7 +711,7 @@ els.settingsNativeAppBanner.addEventListener('click', () => {
         sourcePlatform: visitorPlatform,
         variant: promoData
     });
-    window.location.href = nativePromo.href;
+    window.location.href = import.meta.env.BASE_URL + nativePromo.href.slice(1);
 });
 
 // Font Size Slider
@@ -865,7 +869,7 @@ function handleLanguageChange(lang: string) {
             const top = results[0];
             const confidence = top?.accuracy ?? 0;
             const detection = top?.lang ?? '';
-            const mappedLang = LANG_MAP[detection] || 'en-US';
+            const mappedLang = LANG_MAP[detection] || 'pt-BR';
             state.detectedLanguage = mappedLang;
             state.selectedLanguage = mappedLang;
             updateAutoDetectText(mappedLang);
@@ -873,7 +877,7 @@ function handleLanguageChange(lang: string) {
                 showLangDetectionWarning();
             }
         } else {
-            state.selectedLanguage = 'en-US'; // fallback empty script
+            state.selectedLanguage = 'pt-BR'; // fallback empty script
             updateAutoDetectText(null);
         }
     } else {
@@ -975,22 +979,40 @@ els.dismissAndroidVideoWarningBtn.addEventListener('click', () => {
 
 // --- Video Mode Event Listeners ---
 
-// Toggle Video Mode
-els.videoModeBtn.addEventListener('click', async () => {
+const cameraStartPanel = document.getElementById('cameraStartPanel')!;
+const cameraStartBtn = document.querySelector<HTMLButtonElement>('#cameraStartBtn')!;
+const cameraStatus = document.getElementById('cameraStatus')!;
+let openingCamera = false;
+
+async function openDefaultCamera(): Promise<void> {
+    if (openingCamera || state.isVideoMode) return;
+
+    openingCamera = true;
+    cameraStartPanel.classList.remove('hidden');
+    cameraStartBtn.disabled = true;
+    cameraStartBtn.textContent = 'Abrindo câmera…';
+    cameraStatus.textContent = '';
+
+    const opened = await enterVideoMode();
+    const cameraScreenVisible = !els.prompterContainer.classList.contains('hidden');
+    if (opened && !cameraScreenVisible) exitVideoMode();
+    cameraStartPanel.classList.toggle('hidden', opened || !cameraScreenVisible);
+    cameraStartBtn.disabled = false;
+    cameraStartBtn.textContent = 'Abrir câmera';
+    cameraStatus.textContent = opened || !cameraScreenVisible
+        ? ''
+        : 'Permita o acesso à câmera e ao microfone no navegador.';
+    openingCamera = false;
+}
+
+document.getElementById('cameraScriptBtn')!.addEventListener('click', resetApp);
+cameraStartBtn.addEventListener('click', () => void openDefaultCamera());
+els.videoModeBtn.addEventListener('click', () => {
     if (state.isVideoMode) {
         exitVideoMode();
+        if (state.scriptWords.length === 0) cameraStartPanel.classList.remove('hidden');
     } else {
-        const originalContent = els.videoModeBtn.innerHTML;
-        (els.videoModeBtn as HTMLButtonElement).disabled = true;
-        els.videoModeBtn.innerHTML = `<svg class="animate-spin h-6 w-6 text-neutral-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-        </svg>`;
-        
-        await enterVideoMode();
-        
-        (els.videoModeBtn as HTMLButtonElement).disabled = false;
-        els.videoModeBtn.innerHTML = originalContent;
+        void openDefaultCamera();
     }
 });
 
@@ -1016,7 +1038,7 @@ function initializeUI(): void {
     if (localStorage.getItem('beta-hmirror') === '1') {
         els.hMirrorRow.classList.remove('hidden');
         els.hMirrorRow.classList.add('flex');
-        els.mirrorModeLabel.textContent = 'Mirror Mode (vertical)';
+        els.mirrorModeLabel.textContent = 'Espelhar na vertical';
     }
 
     // Set UI values from state
@@ -1052,7 +1074,9 @@ function initializeUI(): void {
     // Seed demo script for first-time users
     const history = getHistory();
     if (history.length === 0) {
-        const demoText = `Welcome to VoicePrompter - a completely free teleprompter that works right in the browser.\nThis text is scrolling automatically as you speak following your voice.\nSee the highlighted word? That's where you are in the script right now.\nIf you want to jump to a different part, just tap any word and it syncs instantly.\nYou can also use voice commands like go back, go next, go start, or go finish.\nThe app can also record video with the script overlaid, so you don't need any extra software.\nIn the settings you can adjust font size, margins, line and paragraph spacing, pick a color theme and more - I encourage you to explore the settings on your own and find the best ones for you.\nThe app supports 34 languages and detects them automatically.\nOne more thing - text in square brackets gets skipped automatically [like this]. Useful for notes or reminders to yourself.\nEverything runs on your device. Nothing is sent to any server. You can even save it to your home screen and use it completely offline.\n\nNow go make something great ;)`;
+        const demoText = `Este é um roteiro de exemplo.
+Leia esta frase olhando para o texto perto da lente.
+Toque no microfone para o texto acompanhar a sua voz.`;
 
         // Save to localStorage with 'demo' tag
         const demoItem = {
@@ -1063,9 +1087,6 @@ function initializeUI(): void {
             tag: 'demo'
         };
         localStorage.setItem('teleprompter_history', JSON.stringify([demoItem]));
-
-        // Prefill textarea
-        els.inputScript.value = demoText;
 
         // Re-render history with the demo item
         renderHistoryList(getHistory(), loadScript);
@@ -1143,7 +1164,7 @@ async function handleDeviceChange(): Promise<void> {
             await els.videoPreview.play();
         } catch (err) {
             console.error('Failed to switch media device sources:', err);
-            alert('Failed to switch to the selected device.');
+            alert('Não foi possível trocar de câmera ou microfone.');
         }
     }
 
@@ -1206,7 +1227,7 @@ if (!isIOS) {
 function updateScrollingUI() {
     els.scrollingModeSelect.value = state.config.scrollingMode;
     els.scrollSpeedInput.value = state.config.scrollSpeed.toString();
-    els.scrollSpeedVal.textContent = `${state.config.scrollSpeed.toFixed(1)} w/s`;
+    els.scrollSpeedVal.textContent = `${state.config.scrollSpeed.toFixed(1)} palavras/s`;
     els.soundSensitivityInput.value = state.config.soundSensitivity.toString();
     els.soundSensitivityVal.textContent = `${Math.round(state.config.soundSensitivity * 100)}%`;
 
@@ -1214,9 +1235,9 @@ function updateScrollingUI() {
     els.soundSensitivityContainer.classList.toggle('hidden', state.config.scrollingMode !== 'sound');
 
     const descriptions: Record<ScrollingMode, string> = {
-        voice: 'Follows the words you say and pauses when you pause.',
-        sound: 'Scrolls while microphone sound is detected and pauses during silence.',
-        constant: 'Scrolls continuously at the speed you choose.'
+        voice: 'O texto acompanha as palavras que você lê.',
+        sound: 'O texto avança enquanto o microfone capta som.',
+        constant: 'O texto avança na velocidade que você escolher.'
     };
     els.scrollingModeDescription.textContent = descriptions[state.config.scrollingMode];
 
@@ -1248,7 +1269,7 @@ els.scrollingModeSelect.addEventListener('change', (e) => {
 
 els.scrollSpeedInput.addEventListener('input', (e) => {
     state.config.scrollSpeed = parseFloat((e.target as HTMLInputElement).value);
-    els.scrollSpeedVal.textContent = `${state.config.scrollSpeed.toFixed(1)} w/s`;
+    els.scrollSpeedVal.textContent = `${state.config.scrollSpeed.toFixed(1)} palavras/s`;
 });
 
 els.soundSensitivityInput.addEventListener('input', (e) => {
@@ -1256,9 +1277,14 @@ els.soundSensitivityInput.addEventListener('input', (e) => {
     els.soundSensitivityVal.textContent = `${Math.round(state.config.soundSensitivity * 100)}%`;
 });
 
+let dockPinned = false;
+
 function boot(): void {
     updateScrollingUI();
     initializeUI();
+    renderScript();
+    lockBodyScroll();
+    void openDefaultCamera();
     pinDockToVisualViewport();
 
     // Fallback for async localStorage injection (e.g. WKWebView)
@@ -1295,7 +1321,6 @@ window.addEventListener('pageshow', () => {
 // Idempotent: called from both module-eval and DOMContentLoaded so the dock is
 // pinned regardless of which fires first (with async module loading either can
 // win). A guard flag ensures listeners/observers are only wired once.
-let dockPinned = false;
 function pinDockToVisualViewport(): void {
     const dock = document.getElementById('mainControlsDock');
     const vv = window.visualViewport;

@@ -48,22 +48,22 @@ export function initSpeech(): void {
 
         // --- Voice Commands (Mac-Style) ---
         if (state.config.voiceCommandsEnabled) {
-            const cleanTokens = transcript.toLowerCase().replace(/[^\w\s]/g, '').split(/\s+/).filter(t => t.length > 0);
+            const cleanTokens = transcript.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, '').split(/\s+/).filter(t => t.length > 0);
             if (cleanTokens.length >= 2) {
                 const lastTwoWords = cleanTokens.slice(-2).join(' ');
                 let commandMatched: string | null = null;
                 
-                if (lastTwoWords === 'go start') commandMatched = 'go start';
-                else if (lastTwoWords === 'go finish') commandMatched = 'go finish';
-                else if (lastTwoWords === 'go next') commandMatched = 'go next';
-                else if (lastTwoWords === 'go back') commandMatched = 'go back';
+                if (lastTwoWords === 'go start' || lastTwoWords === 'ao início') commandMatched = 'go start';
+                else if (lastTwoWords === 'go finish' || lastTwoWords === 'ao fim') commandMatched = 'go finish';
+                else if (lastTwoWords === 'go next' || lastTwoWords === 'avançar linha') commandMatched = 'go next';
+                else if (lastTwoWords === 'go back' || lastTwoWords === 'voltar linha') commandMatched = 'go back';
                 
                 if (commandMatched) {
-                    const commandTokens = commandMatched.split(' ');
+                    const commandTokens = cleanTokens.slice(-2);
                     // Conflict resolution: look around the current index (back 4, forward 10)
                     const startIdx = Math.max(0, state.currentIndex - 4);
                     const endIdx = Math.min(state.scriptWords.length, state.currentIndex + 10);
-                    const windowScript = state.scriptWords.slice(startIdx, endIdx).map(w => w.word.toLowerCase().replace(/[^\w\s]/g, ''));
+                    const windowScript = state.scriptWords.slice(startIdx, endIdx).map(w => w.word.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ''));
                     
                     let conflict = false;
                     for (let j = 0; j < Math.max(0, windowScript.length - 1); j++) {

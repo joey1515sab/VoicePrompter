@@ -8,8 +8,8 @@ export const state: AppState = {
     isMirrored: false,
     isMirroredH: false,
     isScreenRotated: false,
-    selectedLanguage: 'en-US', // Target language for SpeechRecognition
-    languageSetting: 'auto', // User's dropdown preference
+    selectedLanguage: 'pt-BR', // Target language for SpeechRecognition
+    languageSetting: 'pt-BR', // User's dropdown preference
     detectedLanguage: null,
     config: {
         fontSize: 40,
@@ -40,7 +40,6 @@ export const state: AppState = {
     isRecording: false,
     mediaRecorder: null,
     mediaStream: null,
-    recordedChunks: [],
     googleDocUrl: null,
     selectedVideoDeviceId: null,
     selectedAudioDeviceId: null

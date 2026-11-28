@@ -417,3 +417,56 @@ input[type=range]::-moz-range-track {
         border-left: 2px solid rgba(255, 255, 255, 0.1);
     }
 }
+#cameraScriptBtn:not(.hidden) {
+    position: absolute;
+    z-index: 2;
+    top: calc(env(safe-area-inset-top) + 0.5rem);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.75rem 1rem;
+    border: 1px solid rgb(255 255 255 / 15%);
+    border-radius: 999px;
+    background: rgb(0 0 0 / 74%);
+    backdrop-filter: blur(16px);
+    color: white;
+    font: 600 0.9375rem system-ui, sans-serif;
+    white-space: nowrap;
+}
+
+.camera-no-script :is(#scrollContainer, #micButton, #restartScriptBtn, #videoLayoutToggleBtn) {
+    visibility: hidden;
+}
+
+.camera-no-script #cameraQuality {
+    position: absolute;
+    top: calc(env(safe-area-inset-top) + 3.5rem);
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+#cameraStartPanel:not(.hidden) {
+    position: absolute;
+    z-index: 3;
+    inset: 50% 1.25rem auto;
+    transform: translateY(-50%);
+    text-align: center;
+    font: 500 0.875rem system-ui, sans-serif;
+    color: white;
+}
+
+#cameraStartBtn {
+    padding: 0.75rem 1.125rem;
+    border-radius: 999px;
+    background: white;
+    color: #111;
+    font-weight: 600;
+}
+
+#cameraStartBtn:disabled {
+    opacity: 0.65;
+}
+
+#cameraStatus:not(:empty) {
+    margin-top: 0.75rem;
+    color: #d4d4d4;
+}

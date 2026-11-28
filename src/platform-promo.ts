@@ -24,60 +24,60 @@ interface NavigatorPlatformData {
 const NATIVE_PROMOS: Record<NativePromoPlatform, NativePromo> = {
     ios: {
         platform: 'ios',
-        title: 'Try native iOS app',
+        title: 'Ver app para iOS',
         href: '/ios/',
         analyticsEvent: 'settings-banner-ios',
         pairs: [
             {
-                line1: 'Next-gen voice scrolling',
-                line2: 'Handles ',
-                rotating: ['pauses', 'ad-libs', 'skipped lines', 'changes of pace']
+                line1: 'Rolagem por voz',
+                line2: 'Acompanha ',
+                rotating: ['pausas', 'improvisos', 'trechos pulados', 'mudanças de ritmo']
             },
             {
-                line1: 'Float over apps or record in 4K',
-                line2: 'Perfect for ',
-                rotating: ['Reels', 'TikTok', 'YouTube Shorts', 'live streams']
+                line1: 'Leia sobre outros apps ou grave em 4K',
+                line2: 'Para ',
+                rotating: ['Reels', 'TikTok', 'YouTube Shorts', 'transmissões ao vivo']
             }
         ]
     },
     android: {
         platform: 'android',
-        title: 'Try native Android app',
+        title: 'Ver app para Android',
         href: '/android/',
         analyticsEvent: 'settings-banner-android',
         pairs: [
             {
-                line1: 'Next-gen voice scrolling',
-                line2: 'Handles ',
-                rotating: ['pauses', 'ad-libs', 'skipped lines', 'changes of pace']
+                line1: 'Rolagem por voz',
+                line2: 'Acompanha ',
+                rotating: ['pausas', 'improvisos', 'trechos pulados', 'mudanças de ritmo']
             },
             {
-                line1: 'Float over apps or record in 4K',
-                line2: 'Perfect for ',
-                rotating: ['Reels', 'TikTok', 'YouTube Shorts', 'live streams']
+                line1: 'Leia sobre outros apps ou grave em 4K',
+                line2: 'Para ',
+                rotating: ['Reels', 'TikTok', 'YouTube Shorts', 'transmissões ao vivo']
             }
         ]
     },
     mac: {
         platform: 'mac',
-        title: 'Try native macOS app',
+        title: 'Ver app para macOS',
         href: '/mac/',
         analyticsEvent: 'settings-banner-mac',
         pairs: [
             {
-                line1: 'Next-gen voice scrolling',
-                line2: 'Handles ',
-                rotating: ['pauses', 'ad-libs', 'skipped lines', 'changes of pace']
+                line1: 'Rolagem por voz',
+                line2: 'Acompanha ',
+                rotating: ['pausas', 'improvisos', 'trechos pulados', 'mudanças de ritmo']
             },
             {
-                line1: 'Invisible during screen sharing',
-                line2: 'Perfect for ',
-                rotating: ['video calls', 'sales demos', 'interviews', 'presentations']
+                line1: 'Leia ao compartilhar a tela',
+                line2: 'Para ',
+                rotating: ['chamadas de vídeo', 'demonstrações', 'entrevistas', 'apresentações']
             },
             {
-                line1: 'Invisible on screen recordings',
-                line2: 'Perfect for ',
-                rotating: ['Looms', 'YouTube videos', 'tutorials', 'product demos']
+                line1: 'Leia ao gravar a tela',
+                line2: 'Para ',
+                rotating: ['vídeos no Loom', 'vídeos no YouTube', 'tutoriais', 'demonstrações']
             }
         ]
     }

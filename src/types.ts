@@ -52,7 +52,6 @@ export interface AppState {
     isRecording: boolean;
     mediaRecorder: MediaRecorder | null;
     mediaStream: MediaStream | null;
-    recordedChunks: Blob[];
     googleDocUrl: string | null;
     selectedVideoDeviceId: string | null;
     selectedAudioDeviceId: string | null;

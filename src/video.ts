@@ -33,16 +33,18 @@ export function getMediaConstraints(): MediaStreamConstraints {
     };
 }
 
-export async function enterVideoMode(): Promise<void> {
+export async function enterVideoMode(): Promise<boolean> {
+    let stream: MediaStream | undefined;
     try {
         // Always start on the front-facing camera unless a specific camera is chosen.
         if (!state.selectedVideoDeviceId) {
             state.facingMode = 'user';
         }
-        const stream = await navigator.mediaDevices.getUserMedia(getMediaConstraints());
-        state.mediaStream = stream;
-        state.isVideoMode = true;
-        state.videoLayoutMode = 'lens';
+        stream = await navigator.mediaDevices.getUserMedia(getMediaConstraints());
+        if (els.prompterContainer.classList.contains('hidden')) {
+            stream.getTracks().forEach(track => track.stop());
+            return false;
+        }
 
         // Attach stream to video preview
         els.videoPreview.srcObject = stream;
@@ -50,6 +52,9 @@ export async function enterVideoMode(): Promise<void> {
         applyCameraMirror();
         await els.videoPreview.play();
         updateCameraQuality(stream);
+        state.mediaStream = stream;
+        state.isVideoMode = true;
+        state.videoLayoutMode = 'lens';
 
         // Show video UI
         els.videoContainer.classList.remove('hidden');
@@ -66,9 +71,12 @@ export async function enterVideoMode(): Promise<void> {
         }
 
         (window as any).umami?.track('video-mode-enter');
+        return true;
     } catch (err) {
+        stream?.getTracks().forEach(track => track.stop());
+        els.videoPreview.srcObject = null;
         console.error('Failed to access camera:', err);
-        alert('Could not access your camera. Please allow camera and microphone permissions.');
+        return false;
     }
 }
 
@@ -103,7 +111,7 @@ export async function flipCamera(): Promise<void> {
         // Device may not have the requested camera — revert.
         console.error('Failed to switch camera:', err);
         state.facingMode = previous;
-        alert('Could not switch camera. This device may only have one camera.');
+        alert('Não foi possível trocar de câmera.');
     }
 }
 
@@ -147,7 +155,6 @@ export function exitVideoMode(): void {
     state.isVideoMode = false;
     state.isRecording = false;
     state.mediaRecorder = null;
-    state.recordedChunks = [];
 
     // Update button states
     els.videoRecordBtn.classList.remove('hidden');
@@ -181,8 +188,7 @@ function applyVideoLayout(): void {
 
     const layout = state.videoLayoutMode;
     const nextLayout = nextVideoLayout[layout];
-    const lensLabel = navigator.language.toLowerCase().startsWith('pt') ? 'Perto da lente' : 'Near lens';
-    const labels = { lens: lensLabel, split: 'Split', overlay: 'Overlay' };
+    const labels = { lens: 'Perto da lente', split: 'Tela dividida', overlay: 'Sobrepor' };
 
     els.prompterContainer.classList.add(`video-mode-${layout}`);
     els.videoLayoutToggleBtn.textContent = labels[nextLayout];
@@ -193,7 +199,7 @@ function applyVideoLayout(): void {
 export function startRecording(): void {
     if (!state.mediaStream) return;
 
-    state.recordedChunks = [];
+    const recordedChunks: Blob[] = [];
 
     // Prefer MP4 with H.264 (supported in Chrome 120+, Safari)
     // Fall back to WebM if MP4 is not available
@@ -222,15 +228,14 @@ export function startRecording(): void {
         state.mediaRecorder = new MediaRecorder(state.mediaStream);
     }
 
-    state.mediaRecorder.ondataavailable = (event: BlobEvent) => {
+    const recorder = state.mediaRecorder;
+    recorder.ondataavailable = (event: BlobEvent) => {
         if (event.data && event.data.size > 0) {
-            state.recordedChunks.push(event.data);
+            recordedChunks.push(event.data);
         }
     };
 
-    state.mediaRecorder.onstop = () => {
-        downloadRecording();
-    };
+    recorder.onstop = () => downloadRecording(recordedChunks, recorder.mimeType);
 
     state.mediaRecorder.start(1000); // Collect data every second
     state.isRecording = true;
@@ -261,16 +266,15 @@ export function stopRecording(): void {
     (window as any).umami?.track('video-record-stop');
 }
 
-function downloadRecording(): void {
-    if (state.recordedChunks.length === 0) return;
+function downloadRecording(recordedChunks: Blob[], actualMime: string): void {
+    if (recordedChunks.length === 0) return;
 
     // Determine file extension from the actual mimeType used
-    const actualMime = state.mediaRecorder?.mimeType || '';
     const isMP4 = actualMime.includes('mp4');
     const extension = isMP4 ? 'mp4' : 'webm';
     const blobType = isMP4 ? 'video/mp4' : 'video/webm';
 
-    const blob = new Blob(state.recordedChunks, { type: blobType });
+    const blob = new Blob(recordedChunks, { type: blobType });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
 
@@ -285,5 +289,4 @@ function downloadRecording(): void {
 
     // Cleanup
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    state.recordedChunks = [];
 }

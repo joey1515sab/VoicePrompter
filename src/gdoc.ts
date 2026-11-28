@@ -41,7 +41,7 @@ async function fetchWithTimeout(url: string, options: RequestInit = {}, timeout 
 export async function fetchGoogleDocText(docUrl: string): Promise<string> {
     const docId = extractDocId(docUrl);
     if (!docId) {
-        throw new Error('Invalid Google Doc URL. Please check the link and try again.');
+        throw new Error('Confira o link do Google Docs e tente de novo.');
     }
 
     const exportUrl = `https://docs.google.com/document/d/${docId}/export?format=txt&cb=${Date.now()}`;
@@ -62,20 +62,20 @@ export async function fetchGoogleDocText(docUrl: string): Promise<string> {
             // Fetch with a 6-second timeout per proxy to keep the experience responsive
             const response = await fetchWithTimeout(proxyUrl, { cache: 'no-store' }, 6000);
             if (!response.ok) {
-                throw new Error(`Proxy returned status ${response.status}`);
+                throw new Error(`O serviço de importação respondeu com o código ${response.status}`);
             }
             
             const text = await response.text();
             if (!text || text.trim().length === 0) {
-                throw new Error('The retrieved document is empty.');
+                throw new Error('O documento está vazio.');
             }
 
             // Check if we received HTML (login page redirect)
             if (text.trim().startsWith('<!DOCTYPE html>') || text.includes('<html')) {
                 if (text.includes('google-signin') || text.includes('accounts.google.com') || text.includes('ServiceLogin')) {
-                    throw new Error('Document access denied. Please verify your Google Doc is shared with "Anyone with the link" as a Viewer.');
+                    throw new Error('No Google Docs, dê acesso de leitor a qualquer pessoa com o link.');
                 }
-                throw new Error('Failed to retrieve plain text. The page was redirected.');
+                throw new Error('O Google Docs redirecionou a página antes de enviar o texto.');
             }
 
             return text;
@@ -92,5 +92,5 @@ export async function fetchGoogleDocText(docUrl: string): Promise<string> {
         throw lastError;
     }
     
-    throw new Error('Failed to connect to Google Docs. Please verify your document is shared with "Anyone with the link" as a Viewer, or try again later.');
+    throw new Error('Não foi possível acessar o Google Docs. Confira as permissões do link ou tente mais tarde.');
 }

@@ -3,6 +3,9 @@ import { state } from './state';
 import { HistoryItem } from './types';
 
 export function renderScript(): void {
+    const hasScript = state.scriptWords.length > 0;
+    els.prompterContainer.classList.toggle('camera-no-script', !hasScript);
+    document.getElementById('cameraScriptBtn')!.classList.toggle('hidden', hasScript);
     els.scriptContent.innerHTML = '';
     state.scriptWords.forEach((obj, index) => {
         const span = document.createElement('span');
@@ -267,7 +270,7 @@ export function updateMicUI(isListening: boolean): void {
         els.micButton.classList.add('bg-red-600', 'hover:bg-red-700', 'animate-pulse');
         els.micIcon.classList.add('text-white');
         
-        els.statusIndicator.textContent = isVoice ? "Listening..." : "Scrolling...";
+        els.statusIndicator.textContent = isVoice ? "Ouvindo…" : "Rolando…";
         els.statusIndicator.classList.remove('text-neutral-500');
         els.statusIndicator.classList.add('text-red-500');
         
@@ -284,7 +287,7 @@ export function updateMicUI(isListening: boolean): void {
         els.micButton.classList.remove('bg-red-600', 'hover:bg-red-700', 'animate-pulse');
         els.micIcon.classList.remove('text-white');
         
-        els.statusIndicator.textContent = isVoice ? "Tap mic to start" : "Tap play to start";
+        els.statusIndicator.textContent = isVoice ? "Toque no microfone para começar" : "Toque para começar";
         els.statusIndicator.classList.add('text-neutral-500');
         els.statusIndicator.classList.remove('text-red-500');
         
@@ -305,7 +308,7 @@ export function renderHistoryList(history: HistoryItem[], onLoad: (text: string,
     if (history.length === 0) {
         els.historyList.innerHTML = `
             <div class="text-center py-8 border border-dashed border-neutral-800 rounded-lg text-neutral-600 text-sm">
-                No previous scripts found
+                Nenhum roteiro recente
             </div>
         `;
         els.clearHistoryBtn.classList.add('hidden');
@@ -326,7 +329,7 @@ export function renderHistoryList(history: HistoryItem[], onLoad: (text: string,
                 <span class="text-gray-300 text-sm font-medium truncate font-mono">${item.preview}</span>
                 <div class="flex items-center gap-2">
                     <span class="text-gray-500 text-xs">${item.date}</span>
-                    ${item.tag ? `<span class="text-[9px] font-bold bg-[#FFBB00]/10 text-[#FFBB00] px-1.5 py-0.5 rounded-full uppercase tracking-wider">${item.tag}</span>` : ''}
+                    ${item.tag ? `<span class="text-[9px] font-bold bg-[#FFBB00]/10 text-[#FFBB00] px-1.5 py-0.5 rounded-full uppercase tracking-wider">${item.tag === 'demo' ? 'Exemplo' : item.tag}</span>` : ''}
                     ${item.googleDocUrl ? `<span class="text-[9px] font-bold bg-blue-500/10 text-blue-400 px-1.5 py-0.5 rounded-full uppercase tracking-wider">Google Doc</span>` : ''}
                 </div>
             </div>

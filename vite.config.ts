@@ -32,13 +32,18 @@ export default defineConfig({
         VitePWA({
             registerType: 'autoUpdate',
             workbox: {
+                ...(base !== '/' && {
+                    navigateFallback: `${base}app/index.html`,
+                    navigateFallbackAllowlist: [new RegExp(`^${base}app(?:/|$)`)],
+                }),
                 navigateFallbackDenylist: [/^\/mac/, /^\/ios/, /^\/ipad/, /^\/android/, /^\/web/, /^\/about/, /^\/blog/, /^\/changelog/, /^\/support/]
             },
             includeAssets: ['favicon.ico', 'apple-touch-icon.png'],
             manifest: {
                 name: 'VoicePrompter',
+                lang: 'pt-BR',
                 short_name: 'VoicePrompter',
-                description: 'A voice-activated teleprompter app',
+                description: 'Teleprompter com câmera frontal e rolagem por voz',
                 theme_color: '#000000',
                 background_color: '#000000',
                 display: 'standalone',
