@@ -23,9 +23,11 @@ if (fs.existsSync(macDir)) {
     });
 }
 
+const base = process.env.VOICEPROMPTER_BASE || '/';
+
 export default defineConfig({
+    base,
     appType: 'mpa',
-    // base: '/Teleprompter/', // Removed for custom domain
     plugins: [
         VitePWA({
             registerType: 'autoUpdate',
@@ -40,8 +42,8 @@ export default defineConfig({
                 theme_color: '#000000',
                 background_color: '#000000',
                 display: 'standalone',
-                start_url: '/app/',
-                scope: '/app/',
+                start_url: `${base}app/`,
+                scope: `${base}app/`,
                 icons: [
                     {
                         src: 'pwa-192x192.png',
