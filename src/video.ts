@@ -10,9 +10,11 @@ function applyCameraMirror(): void {
 }
 
 export function getMediaConstraints(): MediaStreamConstraints {
-    const videoConstraints: any = {
-        width: { ideal: 1280 },
-        height: { ideal: 720 }
+    // Request sensor dimensions. Safari applies the phone orientation to the stream.
+    const videoConstraints: MediaTrackConstraints = {
+        width: { ideal: 3840 },
+        height: { ideal: 2160 },
+        frameRate: { ideal: 30 },
     };
     
     if (state.selectedVideoDeviceId) {
@@ -47,6 +49,7 @@ export async function enterVideoMode(): Promise<void> {
         els.videoPreview.muted = true;
         applyCameraMirror();
         await els.videoPreview.play();
+        updateCameraQuality(stream);
 
         // Show video UI
         els.videoContainer.classList.remove('hidden');
@@ -93,6 +96,7 @@ export async function flipCamera(): Promise<void> {
         els.videoPreview.srcObject = stream;
         applyCameraMirror();
         await els.videoPreview.play();
+        updateCameraQuality(stream);
 
         (window as any).umami?.track('video-flip-camera', { facing: state.facingMode });
     } catch (err) {
@@ -101,6 +105,17 @@ export async function flipCamera(): Promise<void> {
         state.facingMode = previous;
         alert('Could not switch camera. This device may only have one camera.');
     }
+}
+
+function updateCameraQuality(stream: MediaStream): void {
+    const quality = document.getElementById('cameraQuality')!;
+    const settings = stream.getVideoTracks()[0]?.getSettings();
+    const width = els.videoPreview.videoWidth || settings?.width;
+    const height = els.videoPreview.videoHeight || settings?.height;
+    const frameRate = settings?.frameRate;
+    const resolution = width && height ? `${width} × ${height}` : '';
+    quality.textContent = [resolution, frameRate ? `${Math.round(frameRate)} fps` : '']
+        .filter(Boolean).join(' · ');
 }
 
 export function exitVideoMode(): void {

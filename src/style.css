@@ -253,6 +253,10 @@ input[type=range]::-moz-range-track {
     backdrop-filter: blur(2px);
 }
 
+#cameraQuality {
+    display: none;
+}
+
 /* Near lens: keep the active line beside the top-center camera. */
 .video-mode-lens #videoContainer {
     position: absolute;
@@ -295,6 +299,18 @@ input[type=range]::-moz-range-track {
 .video-mode-lens #topSpacer {
     height: 0.625rem;
     height: 0.3lh;
+}
+
+.video-mode-lens #cameraQuality:not(:empty) {
+    display: block;
+    align-self: center;
+    margin-top: 0.375rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    background: rgb(0 0 0 / 72%);
+    color: white;
+    font: 500 0.6875rem system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
 }
 
 .video-mode-lens #videoControls:not(.hidden) {
